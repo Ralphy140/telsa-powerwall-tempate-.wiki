@@ -1,4 +1,8 @@
 
+The overall flow that you need to follow with all the steps highlighted below are, create 2 sensors from the one that you get in the powerwall config. this makes it so that when the battery is charging and discharging you are getting a positive value for your sensor( required for the way the system in the energy dashboard works) then you are taking all the point states of whats and turning them into kWh thats a complete sum to see all the energy flowing in and out from today. 
+
+
+
 1)  Identify the name that the Battery Power is given, in my case it is sensor.my_home_battery-power i suspect that yours will be the same 
 
 ![Screenshot 2024-02-25 at 5 08 03 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/57cde643-19e5-450f-b892-0d60f32ca83b)
