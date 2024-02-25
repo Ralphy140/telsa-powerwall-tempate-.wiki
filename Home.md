@@ -1,2 +1,46 @@
-Welcome to the telsa-powerwall-tempate- wiki!
-![Screenshot 2024-02-25 at 5 13 32 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/60bde2e6-7d14-494b-bc13-0997643a24a4)
+
+1)  Identify the name that the Battery Power is given, in my case it is sensor.my_home_battery-power i suspect that yours will be the same 
+
+![Screenshot 2024-02-25 at 5 08 03 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/57cde643-19e5-450f-b892-0d60f32ca83b)
+
+![Screenshot 2024-02-25 at 5 08 16 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/f32eed84-0132-4da4-90e7-f089aacc4822)
+
+
+2) You are going to need to create 2 template sensors, this can be found in devices & Sevices and then click on helper then new helper. You will want to select "Template Sensor"
+![Screenshot 2024-02-25 at 5 27 56 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/d9c30281-4cf5-45d8-8afa-f303068f3d69)
+
+
+3) Create a Tempate sensor called powerwall_charge_watts with the following state tempate code making sure the sensor name is corrrect if it is you should see a value show up in preview 
+
+
+
+
+          {% set import_power = states('sensor.my_home_battery_power') | float  %}
+          {% if import_power < 0 %}
+          {{ ( (import_power * -1) ) | round (2) }}
+          {% else %}
+          {{ 0 }}
+          {% endif %}
+```
+
+3) Create a Tempate sensor called powerwall_discharge_watts with the following state tempate code making sure the sensor name is corrrect if it is you should see a value show up in preview 
+
+![Screenshot 2024-02-25 at 5 15 33 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/b8acde2b-d819-4633-a696-edb74094142f)
+
+```
+
+          {% set export_power = states('sensor.my_home_battery_power') | float  %}
+          {% if export_power > 0 %}
+          {{ ( export_power ) | round (2) }}
+          {% else %}
+          {{ 0 }}
+          {% endif %}
+
+```
+
+4) create an Intergration - Riemann sum intergral sensor with the powerwall_charge_watts as the sourse sensor this will be called "Powerwall_import" 
+
+5) create an Intergration - Riemann sum intergral sensor with the powerwall_discharge_watts as the sourse sensor this will be called "Powerwall_export" 
+
+6) Go to your eneryg dashbaord config and add the 2 new sensors as the battery, energy going to the battery is "import" and enrgy coming out of the battery is "export" 
+
