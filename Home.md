@@ -38,10 +38,14 @@
 ```
 
 
+4) create an Intergration - Riemann sum intergral sensor with the powerwall_discharge_watts as the sourse sensor this will be called "Powerwall_export" 
+![Screenshot 2024-02-25 at 5 16 20 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/c9ecb68a-8e80-462b-9531-1ec5273a6d2e)
+5) create an Intergration - Riemann sum intergral sensor with the powerwall_charge_watts as the sourse sensor this will be called "Powerwall_import" 
 
-4) create an Intergration - Riemann sum intergral sensor with the powerwall_charge_watts as the sourse sensor this will be called "Powerwall_import" 
 
-5) create an Intergration - Riemann sum intergral sensor with the powerwall_discharge_watts as the sourse sensor this will be called "Powerwall_export" 
 
 6) Go to your eneryg dashbaord config and add the 2 new sensors as the battery, energy going to the battery is "import" and enrgy coming out of the battery is "export" 
 
+![Screenshot 2024-02-25 at 5 34 14 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/0232ac8a-12af-4360-9dd4-e0df40122dd7)
+
+you should now see battery details in energy dashboard, the cool thing about all of this work is that there is a bug that messes all the stats up if you charge or export to the grid (like what you do with amber )  
