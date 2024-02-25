@@ -9,22 +9,9 @@
 2) You are going to need to create 2 template sensors, this can be found in devices & Sevices and then click on helper then new helper. You will want to select "Template Sensor"
 ![Screenshot 2024-02-25 at 5 27 56 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/d9c30281-4cf5-45d8-8afa-f303068f3d69)
 
-
-3) Create a Tempate sensor called powerwall_charge_watts with the following state tempate code making sure the sensor name is corrrect if it is you should see a value show up in preview 
-
-
-
-
-          {% set import_power = states('sensor.my_home_battery_power') | float  %}
-          {% if import_power < 0 %}
-          {{ ( (import_power * -1) ) | round (2) }}
-          {% else %}
-          {{ 0 }}
-          {% endif %}
-```
-
 3) Create a Tempate sensor called powerwall_discharge_watts with the following state tempate code making sure the sensor name is corrrect if it is you should see a value show up in preview 
 
+![Screenshot 2024-02-25 at 5 14 59 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/2b579a44-b76e-4c55-8914-d47746953400)
 
 
 ```
@@ -37,6 +24,20 @@
           {% endif %}
 
 ```
+3) Do the same as above but with the new name called powerwall_charge_watts with the following state template code making sure the sensor name is corrrect if it is you should see a value show up in preview 
+
+
+```
+
+          {% set import_power = states('sensor.my_home_battery_power') | float  %}
+          {% if import_power < 0 %}
+          {{ ( (import_power * -1) ) | round (2) }}
+          {% else %}
+          {{ 0 }}
+          {% endif %}
+```
+
+
 
 4) create an Intergration - Riemann sum intergral sensor with the powerwall_charge_watts as the sourse sensor this will be called "Powerwall_import" 
 
