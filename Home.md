@@ -25,7 +25,7 @@
 
 3) Create a Tempate sensor called powerwall_discharge_watts with the following state tempate code making sure the sensor name is corrrect if it is you should see a value show up in preview 
 
-![Screenshot 2024-02-25 at 5 15 33 pm](https://github.com/Ralphy140/telsa-powerwall-tempate-/assets/85327073/b8acde2b-d819-4633-a696-edb74094142f)
+
 
 ```
 
